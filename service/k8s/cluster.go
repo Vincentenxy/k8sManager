@@ -25,9 +25,9 @@ func LoadClusterNodes(c *gin.Context) {
 		return
 	}
 
-	client, exists := clusterMap[req.ClusterId]
-	if !exists {
-		response.Fail(c, response.FailCode, "cluster not found")
+	client, err := GetClientByClusterId(req.ClusterId)
+	if err != nil {
+		response.Fail(c, response.FailCode, err.Error())
 		return
 	}
 

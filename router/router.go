@@ -15,19 +15,39 @@ func InitRouter() *gin.Engine {
 	return r
 }
 
-// LoadApiRoutes 业务路由
+// LoadApiRoutes biz router
 func LoadApiRoutes(r *gin.Engine) {
-	// 接口分组 /api/v1
+
+	pri := r.Group("/api")
+	{
+		v1 := pri.Group("/v1")
+		{
+			cluster := v1.Group("/cluster")
+			{
+				cluster.POST("/nodes", k8s.LoadClusterNodes)
+			}
+
+			ns := v1.Group("/ns")
+			{
+				ns.POST("/list", k8s.ListNs)
+				ns.POST("/create", k8s.CreateNs)
+				ns.POST("/delete", k8s.DeleteNs)
+				ns.POST("/info", k8s.NsInfo)
+			}
+
+			deployment := v1.Group("/deployment")
+			{
+				deployment.POST("/install", k8s.InstallDeployment)
+			}
+		}
+	}
+
 	pub := r.Group("/api/pub")
 	{
-
 		v1 := pub.Group("/v1")
 		{
 			v1.GET("/health", controller.Healthy)
-			cluster := v1.Group("/cluster")
-			{
-				cluster.POST("/list", k8s.LoadClusterNodes)
-			}
+
 		}
 
 		// CMDB 相关接口
