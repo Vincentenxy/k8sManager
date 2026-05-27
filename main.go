@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"k8sManger/internal/config"
 	"k8sManger/router"
-	"k8sManger/service/k8s"
 	"os"
 )
 
@@ -18,9 +17,6 @@ func main() {
 	if err := config.Load(); err != nil {
 		panic(fmt.Sprintf("load config failed: %v", err))
 	}
-
-	// init k8s client
-	k8s.InitK8sClient(&config.GlobalConfig.K8s)
 
 	// init router
 	r := router.InitRouter()

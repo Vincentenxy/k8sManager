@@ -11,17 +11,12 @@ var GlobalConfig *AppConfig
 
 type AppConfig struct {
 	Server    ServerConfig `yaml:"server"`
-	K8s       K8sConfig    `yaml:"k8s"`
-	ChartRepo []Repo       `yaml:"chart_repo"`
+	K8s       *K8sConfig   `yaml:"k8s"`
+	ChartRepo []*ChartRepo `yaml:"chart_repo"`
 }
 
 type ServerConfig struct {
 	Port int `yaml:"port"`
-}
-
-type Repo struct {
-	Name string `yaml:"name"`
-	URL  string `yaml:"url"`
 }
 
 type K8sConfig struct {
@@ -29,7 +24,7 @@ type K8sConfig struct {
 }
 
 type Cluster struct {
-	ID    string `yaml:"id"`
+	Id    string `yaml:"id"`
 	URL   string `yaml:"url"`
 	Token string `yaml:"token"`
 }
@@ -53,5 +48,10 @@ func Load() error {
 	}
 
 	GlobalConfig = &cfg
+
+	// load other config
+	LoadChartRepo(GlobalConfig.ChartRepo)
+	InitK8sClient(GlobalConfig.K8s)
+
 	return nil
 }

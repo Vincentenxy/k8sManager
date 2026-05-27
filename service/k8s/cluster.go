@@ -2,6 +2,7 @@ package k8s
 
 import (
 	"context"
+	"k8sManger/internal/config"
 	"k8sManger/response"
 
 	"github.com/gin-gonic/gin"
@@ -25,7 +26,7 @@ func LoadClusterNodes(c *gin.Context) {
 		return
 	}
 
-	client, err := GetClientByClusterId(req.ClusterId)
+	client, err := config.GetClientByClusterId(req.ClusterId)
 	if err != nil {
 		response.Fail(c, response.FailCode, err.Error())
 		return

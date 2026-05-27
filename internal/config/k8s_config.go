@@ -1,8 +1,7 @@
-package k8s
+package config
 
 import (
 	"fmt"
-	"k8sManger/internal/config"
 
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
@@ -16,22 +15,22 @@ type ClusterClient struct {
 var ClusterMap map[string]*ClusterClient
 
 // InitK8sClient all clients
-func InitK8sClient(k8sConfig *config.K8sConfig) {
+func InitK8sClient(k8sConfig *K8sConfig) {
 	ClusterMap = make(map[string]*ClusterClient)
 	for _, c := range k8sConfig.ClusterList {
 		client, restConfig, err := NewK8sClientByToken(&c)
 		if err != nil {
-			fmt.Printf("集群 %s 初始化失败: %v\n", c.ID, err)
+			fmt.Printf("集群 %s 初始化失败: %v\n", c.Id, err)
 			continue
 		}
-		ClusterMap[c.ID] = &ClusterClient{
+		ClusterMap[c.Id] = &ClusterClient{
 			Client:     client,
 			RestConfig: restConfig,
 		}
 	}
 }
 
-func NewK8sClientByToken(cluster *config.Cluster) (*kubernetes.Clientset, *rest.Config, error) {
+func NewK8sClientByToken(cluster *Cluster) (*kubernetes.Clientset, *rest.Config, error) {
 	restConfig := &rest.Config{
 		Host:        cluster.URL,
 		BearerToken: cluster.Token,
